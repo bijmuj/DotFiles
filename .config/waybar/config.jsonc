@@ -20,8 +20,9 @@
         "pulseaudio",
         "cpu",
         "memory",
-    	"custom/gpu",
-        "power-profiles-daemon"
+        "custom/gpu",
+        "power-profiles-daemon",
+        "custom/notification"
     ],
     "idle_inhibitor": {
         "format": "{icon}",
@@ -104,11 +105,31 @@
 			"hibernate": "systemctl hibernate"
 		}
     },
-	"custom/gpu":{
-		"format": "{} {icon}",
-  		"exec": "~/.config/waybar/scripts/gpuinfo.sh",
-  		"return-type": "json",
-  		"format-icons": "\uf11b",
-  		"on-click": "alacritty -e nvtop",
-	}
+    "custom/gpu": {
+        "format": "{} {icon}",
+        "exec": "~/.config/waybar/scripts/gpuinfo.sh",
+        "return-type": "json",
+        "format-icons": "\uf11b",
+        "on-click": "alacritty -e nvtop"
+    },
+    "custom/notification": {
+        "tooltip": true,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "󱅫",
+            "none": "󰂜",
+            "dnd-notification": "󰂠",
+            "dnd-none": "󰪓",
+            "inhibited-notification": "󰂛",
+            "inhibited-none": "󰪑",
+            "dnd-inhibited-notification": "󰂛",
+            "dnd-inhibited-none": "󰪑"
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    }
 }
