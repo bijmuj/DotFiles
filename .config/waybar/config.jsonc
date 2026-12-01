@@ -31,6 +31,10 @@
             "deactivated": ""
         }
     },
+    "battery":{
+	    "format": "{capacity}% {icon}",
+    	"format-icons": ["", "", "", "", ""]
+    },
     "clock": {
         "format": "{:%H:%M} ",
         "format-alt": "{:%A, %B %d, %Y (%R)}  ",
@@ -58,7 +62,8 @@
     },
     "cpu": {
         "format": "{usage}% {avg_frequency}GHz ",
-        "tooltip": false
+        "tooltip": false,
+	"on-click": "alacritty -e btop"
     },
     "memory": {
         "format": "{}% "
@@ -108,7 +113,8 @@
     "custom/gpu": {
         "format": "{} {icon}",
         "exec": "~/.config/waybar/scripts/gpuinfo.sh",
-        "return-type": "json",
+        "interval": 1,
+	    "return-type": "json",
         "format-icons": "\uf11b",
         "on-click": "alacritty -e nvtop"
     },
