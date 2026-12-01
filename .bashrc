@@ -25,26 +25,21 @@ fi
 unset rc
 
 
-# >>> conda initialize >>>
-# !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$('/usr/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
-if [ $? -eq 0 ]; then
-    eval "$__conda_setup"
-else
-    if [ -f "/usr/etc/profile.d/conda.sh" ]; then
-        . "/usr/etc/profile.d/conda.sh"
-    else
-        export PATH="/usr/bin:$PATH"
-    fi
-fi
-unset __conda_setup
-# <<< conda initialize <<<
+[[ $- == *i* ]] && fastfetch
 
-
-fastfetch
-. "$HOME/.cargo/env"
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib64/
 
 export PATH=$PATH:~/bin:/home/bijin/.cargo/bin
 
 export __NV_PRIME_RENDER_OFFLOAD=1
+
+# opencode
+export PATH=/home/bijin/.opencode/bin:$PATH
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+
+# android studio
+export PATH=$PATH:~/Android/android-studio/bin
